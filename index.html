@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Programming Logic Quiz</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: #f2f1e8;
+            color: #232323;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #f9f9fa;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #77a766;
+        }
+
+        header h1 {
+            color: #77a766;
+            font-size: 24px;
+        }
+
+        .logo {
+            width: 50px;
+            height: auto;
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .quiz-page {
+            display: none;
+        }
+
+        .quiz-page.active {
+            display: block;
+        }
+
+        .quiz-card {
+            background-color: #77a766;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            color: #f2f1e8;
+        }
+
+        .quiz-card h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #f9f9fa;
+        }
+
+        pre {
+            background-color: #232323;
+            color: #e8d227;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Outfit', monospace;
+            font-size: 14px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background-color: #f9f9fa;
+            color: #232323;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background-color: #e8d227;
+            color: #232323;
+        }
+
+        .result-message {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            display: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .correct {
+            background-color: #e8d227;
+            color: #232323;
+        }
+
+        .incorrect {
+            background-color: #f9f9fa;
+            color: #232323;
+            border-left: 4px solid #724b9e;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background-color: #318ec3;
+            color: #f2f1e8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .nav-btn:hover {
+            background-color: #724b9e;
+        }
+
+        footer {
+            background-color: #232323;
+            color: #f9f9fa;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        .svg-container {
+            text-align: center;
+            margin: 20px 0;
+            background: #f9f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Logic quiz</h1>
+        <img src="LOGO.png" alt="Company Logo" class="logo">
+    </header>
+
+    <main>
+        <div class="quiz-page active" id="page-1">
+            <div class="quiz-card">
+                <h2>Question 1: Predict the output of the conditional statement</h2>
+                <pre>IF 8 > 5 THEN
+    OUTPUT "Yes"
+ELSE
+    OUTPUT "No"
+ENDIF</pre>
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer(1, 'Yes')">Yes</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 'No')">No</button>
+                    <button class="option-btn" onclick="checkAnswer(1, '8')">8</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 'Error')">Error</button>
+                </div>
+                <p id="result-1" class="result-message"></p>
+            </div>
+            <div class="navigation-buttons">
+                <button class="nav-btn" style="visibility: hidden;">Previous</button>
+                <button class="nav-btn" onclick="nextPage(2)">Next</button>
+            </div>
+        </div>
+
+        <div class="quiz-page" id="page-2">
+            <div class="quiz-card">
+                <h2>Question 2: Predict the output of the comparison operator</h2>
+                <pre>IF 10 &lt;= 7 THEN
+    OUTPUT "A"
+ELSE
+    OUTPUT "B"
+ENDIF</pre>
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer(2, 'A')">A</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 'B')">B</button>
+                </div>
+                <p id="result-2" class="result-message"></p>
+            </div>
+            <div class="navigation-buttons">
+                <button class="nav-btn" onclick="prevPage(1)">Previous</button>
+                <button class="nav-btn" onclick="nextPage(3)">Next</button>
+            </div>
+        </div>
+
+        <div class="quiz-page" id="page-3">
+            <div class="quiz-card">
+                <h2>Question 3: Predict the output using the AND operator</h2>
+                <pre>IF marks >= 50 AND attendance >= 75 THEN
+    OUTPUT "Pass"
+ELSE
+    OUTPUT "Fail"
+ENDIF
+
+marks = 60, attendance = 70</pre>
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer(3, 'Pass')">Pass</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 'Fail')">Fail</button>
+                </div>
+                <p id="result-3" class="result-message"></p>
+            </div>
+            <div class="navigation-buttons">
+                <button class="nav-btn" onclick="prevPage(2)">Previous</button>
+                <button class="nav-btn" onclick="nextPage(4)">Next</button>
+            </div>
+        </div>
+
+        <div class="quiz-page" id="page-4">
+            <div class="quiz-card">
+                <h2>Question 4: Predict the output using the OR operator</h2>
+                <pre>IF score >= 50 OR bonus = TRUE THEN
+    OUTPUT "Qualified"
+ELSE
+    OUTPUT "Not qualified"
+ENDIF
+
+score = 40, bonus = TRUE</pre>
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer(4, 'Qualified')">Qualified</button>
+                    <button class="option-btn" onclick="checkAnswer(4, 'Not qualified')">Not qualified</button>
+                </div>
+                <p id="result-4" class="result-message"></p>
+            </div>
+            <div class="navigation-buttons">
+                <button class="nav-btn" onclick="prevPage(3)">Previous</button>
+                <button class="nav-btn" onclick="nextPage(5)">Next</button>
+            </div>
+        </div>
+
+        <div class="quiz-page" id="page-5">
+            <div class="quiz-card">
+                <h2>Question 5: Predict the output using the NOT operator</h2>
+                <pre>IF NOT (age >= 18) THEN
+    OUTPUT "Minor"
+ELSE
+    OUTPUT "Adult"
+ENDIF
+
+age = 18</pre>
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer(5, 'Minor')">Minor</button>
+                    <button class="option-btn" onclick="checkAnswer(5, 'Adult')">Adult</button>
+                </div>
+                <p id="result-5" class="result-message"></p>
+            </div>
+            <div class="navigation-buttons">
+                <button class="nav-btn" onclick="prevPage(4)">Previous</button>
+                <button class="nav-btn" onclick="nextPage(6)">Next</button>
+            </div>
+        </div>
+
+        <div class="quiz-page" id="page-6">
+            <div class="quiz-card">
+                <h2>Question 6: Predict the output of the flowchart evaluation</h2>
+                <pre>If Number = 150</pre>
+                <div class="svg-container">
+                    <svg width="100%" height="360" viewBox="0 0 600 360">
+
+                        <!-- First diamond: Is number > 100? centred at (220,60) -->
+                        <polygon points="220,15 330,60 220,105 110,60" fill="#318ec3" stroke="#232323" stroke-width="1.5"/>
+                        <text x="220" y="65" fill="#f2f1e8" font-size="13" text-anchor="middle">Is number &gt; 100?</text>
+
+                        <!-- False/No → left → Too large -->
+                        <path d="M 110 60 L 40 60 L 40 130" fill="none" stroke="#232323" stroke-width="2"/>
+                        <polygon points="40,130 35,120 45,120" fill="#232323"/>
+                        <text x="70" y="50" fill="#232323" font-size="12">False / No</text>
+                        <rect x="0" y="130" width="135" height="40" rx="5" fill="#724b9e" stroke="#232323" stroke-width="1.5"/>
+                        <text x="67" y="155" fill="#f2f1e8" font-size="12" text-anchor="middle">Output "Out of range"</text>
+
+                        <!-- True/Yes → straight down to second diamond -->
+                        <path d="M 220 105 L 220 175" fill="none" stroke="#232323" stroke-width="2"/>
+                        <polygon points="220,175 215,165 225,165" fill="#232323"/>
+                        <text x="230" y="145" fill="#232323" font-size="12">True / Yes</text>
+
+                        <!-- Second diamond: Is number <= 200? centred at (220,215) -->
+                        <polygon points="220,175 330,215 220,255 110,215" fill="#77a766" stroke="#232323" stroke-width="1.5"/>
+                        <text x="220" y="220" fill="#f2f1e8" font-size="12" text-anchor="middle">Is number &lt;= 200?</text>
+
+                        <!-- True/Yes → down → In range -->
+                        <path d="M 220 255 L 220 300" fill="none" stroke="#232323" stroke-width="2"/>
+                        <polygon points="220,300 215,290 225,290" fill="#232323"/>
+                        <text x="230" y="282" fill="#232323" font-size="12">True / Yes</text>
+                        <rect x="140" y="300" width="160" height="40" rx="3" fill="#e8d227" stroke="#232323" stroke-width="1.5"/>
+                        <text x="220" y="325" fill="#232323" font-size="13" text-anchor="middle">Output "In range"</text>
+
+                        <!-- False/No → right → Too small -->
+                        <path d="M 330 215 L 440 215 L 440 300" fill="none" stroke="#232323" stroke-width="2"/>
+                        <polygon points="440,300 435,290 445,290" fill="#232323"/>
+                        <text x="378" y="205" fill="#232323" font-size="12">False / No</text>
+                        <rect x="370" y="300" width="135" height="40" rx="3" fill="#77a766" stroke="#232323" stroke-width="1.5"/>
+                        <text x="437" y="325" fill="#f2f1e8" font-size="12" text-anchor="middle">Output "Out of range"</text>
+
+                    </svg>
+                </div>
+
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer(6, 'In range')">In range</button>
+                    <button class="option-btn" onclick="checkAnswer(6, 'Out of range')">Out of range</button>
+                </div>
+                <p id="result-6" class="result-message"></p>
+            </div>
+            <div class="navigation-buttons">
+                <button class="nav-btn" onclick="prevPage(5)">Previous</button>
+                <button class="nav-btn" onclick="nextPage(7)">Next</button>
+            </div>
+        </div>
+
+        <div class="quiz-page" id="page-7">
+            <div class="quiz-card">
+                <h2>Question 7: Predict the output using combined logical operators</h2>
+                <pre>IF (x > 5 AND y &lt; 10) OR z = TRUE THEN
+    OUTPUT "Accept"
+ELSE
+    OUTPUT "Reject"
+ENDIF
+
+x = 3, y = 8, z = FALSE</pre>
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer(7, 'Accept')">Accept</button>
+                    <button class="option-btn" onclick="checkAnswer(7, 'Reject')">Reject</button>
+                </div>
+                <p id="result-7" class="result-message"></p>
+            </div>
+            <div class="navigation-buttons">
+                <button class="nav-btn" onclick="prevPage(6)">Previous</button>
+                <button class="nav-btn" style="visibility: hidden;">Next</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; CuriousEd.ai
+    </footer>
+
+    <script>
+        const correctAnswers = {
+            1: "Yes",
+            2: "B",
+            3: "Fail",
+            4: "Qualified",
+            5: "Adult",
+            6: "In range",
+            7: "Reject"
+        };
+
+        function checkAnswer(questionNumber, selected) {
+            const resultElement = document.getElementById(`result-${questionNumber}`);
+            
+            if (selected === correctAnswers[questionNumber]) {
+                resultElement.textContent = "Correct! Great job.";
+                resultElement.className = "result-message correct";
+            } else {
+                resultElement.textContent = "Incorrect. Try again!";
+                resultElement.className = "result-message incorrect";
+            }
+            
+            resultElement.style.display = "block";
+        }
+
+        function nextPage(pageNumber) {
+            const pages = document.querySelectorAll('.quiz-page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(`page-${pageNumber}`).classList.add('active');
+        }
+
+        function prevPage(pageNumber) {
+            const pages = document.querySelectorAll('.quiz-page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(`page-${pageNumber}`).classList.add('active');
+        }
+    </script>
+</body>
+</html>
